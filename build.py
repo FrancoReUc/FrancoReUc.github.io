@@ -5,10 +5,11 @@ def t(de, en, tag="span", cls=""):
     c = f' class="{cls}"' if cls else ""
     return f'<{tag}{c}><span lang="de">{de}</span><span lang="en">{en}</span></{tag}>'
 
-def project(title, body, tags, img=None, alt=""):
-    pic = f'<img src="img/{img}" alt="{alt}" loading="lazy">' if img else ""
+def project(title, body, tags, imgs=(), repo=None):
+    pics = "".join(f'<img src="img/{i}" alt="{title[1]}" loading="lazy">' for i in imgs)
     li = "".join(f"<li>{x}</li>" for x in tags)
-    return f'<article>{pic}{t(*title, tag="h3")}{t(*body, tag="p")}<ul class="tags">{li}</ul></article>'
+    link = f'<p><a href="https://github.com/FrancoReUc/{repo}">Code auf GitHub / on GitHub</a></p>' if repo else ""
+    return f'<article>{pics}{t(*title, tag="h3")}{t(*body, tag="p")}<ul class="tags">{li}</ul>{link}</article>'
 
 projects = "".join([
     project(("Masterarbeit: Reinforcement Learning für die Robotik", "Master's thesis: reinforcement learning for robotics"),
@@ -18,11 +19,35 @@ projects = "".join([
     project(("Virtuelle Inbetriebnahme einer Roboterzelle", "Virtual commissioning of a robot cell"),
             ("Eine Software-SPS (OpenPLC) steuert über Modbus TCP ein simuliertes Förderband mit UR5e. Mit Fehlerdiagnose, OPC-UA-Web-HMI und PID-Drehzahlregelung.",
              "A software PLC (OpenPLC) controls a simulated conveyor with a UR5e over Modbus TCP. Includes fault diagnostics, an OPC UA web HMI and PID speed control."),
-            ["PLC", "ROS 2", "MuJoCo", "OPC UA", "Modbus"], "demo.gif", "Robot cell simulation"),
+            ["PLC", "ROS 2", "MuJoCo", "OPC UA", "Modbus"], ("demo.gif", "faults.gif", "tuning.gif")),
     project(("Feature-Erkennung in CAD-Bauteilen", "Feature recognition in CAD parts"),
             ("Studienarbeit am IFW: regelbasierte Erkennung in Siemens NX (NX Open, C#) im Vergleich mit Entscheidungsbäumen in Python.",
              "Student research project at IFW: rule-based recognition in Siemens NX (NX Open, C#) compared with decision trees in Python."),
             ["Siemens NX", "C#", "scikit-learn"]),
+    project(("UR5e: Pick-and-Place mit Kamera", "UR5e: camera-based pick-and-place"),
+            ("PPO-Policy mit Domain Randomization, die aus RGB-D-Bildern greift. Export nach ONNX und Ausführung als ROS-2-Knoten, in der Simulation.",
+             "PPO policy with domain randomization that picks from RGB-D images. Exported to ONNX and run as a ROS 2 node, in simulation."),
+            ["MuJoCo", "PPO", "ONNX", "ROS 2"], ("ur5e.gif",), "ur5e-mujoco-dr-ros2"),
+    project(("6D-Lageschätzung von Bauteilen", "6D pose estimation of industrial parts"),
+            ("Von synthetischen Daten über 2D-Detektion bis zur Registrierung des CAD-Modells in der Punktwolke, mit ROS-2-Knoten.",
+             "From synthetic data and 2D detection to registering the CAD model in the point cloud, with ROS 2 nodes."),
+            ["RGB-D", "ONNX / TensorRT", "ICP", "ROS 2"], ("pose.gif",), "industrial-6d-pose-ros2"),
+    project(("Ganzkörperregelung eines mobilen Manipulators", "Whole-body control of a mobile manipulator"),
+            ("QP-Regler mit Hindernisvermeidung in C++20, in MuJoCo mit einem einfacheren Referenzregler verglichen.",
+             "QP controller with obstacle avoidance in C++20, benchmarked in MuJoCo against a simpler baseline."),
+            ["C++20", "Pinocchio", "MuJoCo", "ROS 2"], ("wbc.gif",), "mobile-manipulator-wbc-cpp"),
+    project(("Vom STL zum Objektdetektor", "From STL to object detector"),
+            ("Web-Werkzeug: STL hochladen, synthetische Bilder rendern und ein YOLO11-Segmentierungsmodell trainieren.",
+             "Web tool: upload an STL, render synthetic images and train a YOLO11 segmentation model."),
+            ["YOLO11", "MuJoCo", "Python"], ("studio.gif",), "stl-detector-studio"),
+    project(("Scan-to-CAD für verschlissene Teile", "Scan-to-CAD for worn parts"),
+            ("Proof of Concept: verschlissenes Teil in Isaac Sim scannen, zum CAD ausrichten und prüfen, ob noch ein neues Teil hineinpasst.",
+             "Proof of concept: scan a worn part in Isaac Sim, align it to the CAD and check whether a new part still fits."),
+            ["Isaac Sim", "Point clouds", "CAD"], ("scan.gif",), "scan-to-cad-stock-recovery"),
+    project(("MFGEN: synthetische CAD-Datensätze", "MFGEN: synthetic CAD datasets"),
+            ("Generator für 3D-Teile mit Fertigungsfeatures und einem Label auf jeder Fläche, zum Training von GNNs.",
+             "Generator for 3D parts with machining features and a label on every face, for training GNNs."),
+            ["Python", "B-rep / STEP", "GNN"], ("mfgen.gif",), "mfgen"),
 ])
 
 jobs = [
@@ -52,7 +77,7 @@ h2{{margin-top:48px;border-bottom:1px solid var(--line);padding-bottom:6px;font-
 a{{color:var(--acc)}} .mut{{color:var(--mut)}}
 button{{float:right;background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:4px 12px;cursor:pointer}}
 article{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px 12px;margin:16px 0;overflow:hidden}}
-article img{{display:block;width:calc(100% + 40px);margin:-4px -20px 0}}
+article img{{display:block;width:calc(100% + 40px);height:auto;margin:-4px -20px 8px}}
 .tags,.time{{list-style:none;padding:0}}
 .tags{{display:flex;flex-wrap:wrap;gap:6px}}
 .tags li{{border:1px solid var(--line);border-radius:20px;padding:0 10px;font-size:.85rem;color:var(--mut)}}
