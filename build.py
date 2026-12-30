@@ -22,7 +22,7 @@ projects = "".join([
     project(("Flottenmanager für Lagerroboter (VDA 5050)", "Fleet manager for warehouse robots (VDA 5050)"),
             ("Ein Leitsystem für simulierte Transportroboter: Aufträge, Routen, Knotenreservierung und Ausfälle, mit Nachrichten nach VDA 5050 über MQTT. In der Simulation fährt auch ein Unitree G1 mit, der mit NVIDIA SONIC geht. In der Browser-Simulation lassen sich Sperrungen und Ausfälle auslösen.",
              "A master control for simulated transport robots: orders, routes, node reservation and failures, with VDA 5050 messages over MQTT. In simulation a Unitree G1, walking with NVIDIA SONIC, joins the same fleet. The browser simulation lets you trigger closures and failures."),
-            ["VDA 5050", "MQTT", "Python", "MuJoCo"], ("fleet.gif",), demo="fleet/"),
+            ["VDA 5050", "MQTT", "Python", "MuJoCo"], ("fleet.gif",), "warehouse-fleet-manager", demo="fleet/"),
     project(("Masterarbeit: Reinforcement Learning für die Robotik", "Master's thesis: reinforcement learning for robotics"),
             ("Robotisches Greifen in der Simulation mit Isaac Lab. Details sind vertraulich.",
              "Robotic grasping in simulation with Isaac Lab. Details are confidential."),
