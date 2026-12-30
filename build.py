@@ -5,18 +5,24 @@ def t(de, en, tag="span", cls=""):
     c = f' class="{cls}"' if cls else ""
     return f'<{tag}{c}><span lang="de">{de}</span><span lang="en">{en}</span></{tag}>'
 
-def project(title, body, tags, imgs=(), repo=None, featured=False):
+def project(title, body, tags, imgs=(), repo=None, featured=False, demo=None):
     pics = "".join(f'<img src="img/{i}" alt="{title[1]}" loading="lazy">' for i in imgs)
     li = "".join(f"<li>{x}</li>" for x in tags)
     link = f'<p><a href="https://github.com/FrancoReUc/{repo}">Code auf GitHub / on GitHub</a></p>' if repo else ""
+    if demo:
+        link = f'<p><a href="{demo}">{t("Interaktive Simulation im Browser", "Interactive simulation in the browser")}</a></p>' + link
     cls = ' class="featured"' if featured else ""
     return f'<article{cls}>{pics}{t(*title, tag="h3")}{t(*body, tag="p")}<ul class="tags">{li}</ul>{link}</article>'
 
 projects = "".join([
-    project(("Neuestes Projekt: Humanoider Roboter trägt eine Kiste", "Latest project: a humanoid robot carrying a tote"),
+    project(("Schwerpunkt: Humanoider Roboter trägt eine Kiste", "Featured project: a humanoid robot carrying a tote"),
             ("Unitree G1 im simulierten Lager: NVIDIA SONIC übernimmt das Gehen, LiDAR und Kamera die Navigation. Ein mit PPO trainiertes Korrekturnetz hilft beim Tragen: Mit 7 kg erreicht der Roboter in 4 von 6 Läufen das Ziel, ohne Korrektur in keinem. Nur in der Simulation.",
              "Unitree G1 in a simulated warehouse: NVIDIA SONIC does the walking, LiDAR and camera the navigation. A correction network trained with PPO helps with the load: at 7 kg the robot reaches the goal in 4 of 6 runs, and in none without it. Simulation only."),
             ["Isaac Lab", "MuJoCo", "PPO", "ROS 2", "Unitree G1"], ("humanoid.gif", "humanoid_load.gif"), "humanoid-tote-carry-ros2", featured=True),
+    project(("Flottenmanager für Lagerroboter (VDA 5050)", "Fleet manager for warehouse robots (VDA 5050)"),
+            ("Ein Leitsystem für simulierte Transportroboter: Aufträge, Routen, Knotenreservierung und Ausfälle, mit Nachrichten nach VDA 5050 über MQTT. In der Simulation fährt auch ein Unitree G1 mit, der mit NVIDIA SONIC geht. In der Browser-Simulation lassen sich Sperrungen und Ausfälle auslösen.",
+             "A master control for simulated transport robots: orders, routes, node reservation and failures, with VDA 5050 messages over MQTT. In simulation a Unitree G1, walking with NVIDIA SONIC, joins the same fleet. The browser simulation lets you trigger closures and failures."),
+            ["VDA 5050", "MQTT", "Python", "MuJoCo"], ("fleet.gif",), demo="fleet/"),
     project(("Masterarbeit: Reinforcement Learning für die Robotik", "Master's thesis: reinforcement learning for robotics"),
             ("Robotisches Greifen in der Simulation mit Isaac Lab. Details sind vertraulich.",
              "Robotic grasping in simulation with Isaac Lab. Details are confidential."),
