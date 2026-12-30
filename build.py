@@ -5,10 +5,8 @@ def t(de, en, tag="span", cls=""):
     c = f' class="{cls}"' if cls else ""
     return f'<{tag}{c}><span lang="de">{de}</span><span lang="en">{en}</span></{tag}>'
 
-def project(title, body, tags, imgs=(), repo=None, featured=False, demo=None, video=None):
+def project(title, body, tags, imgs=(), repo=None, featured=False, demo=None):
     pics = "".join(f'<img src="img/{i}" alt="{title[1]}" loading="lazy">' for i in imgs)
-    if video:
-        pics += f'<video controls preload="none" poster="img/{video}.jpg" src="img/{video}.mp4"></video>'
     li = "".join(f"<li>{x}</li>" for x in tags)
     link = f'<p><a href="https://github.com/FrancoReUc/{repo}">Code auf GitHub / on GitHub</a></p>' if repo else ""
     if demo:
@@ -22,9 +20,9 @@ projects = "".join([
              "Unitree G1 in a simulated warehouse: NVIDIA SONIC does the walking, LiDAR and camera the navigation. A correction network trained with PPO helps with the load: at 7 kg the robot reaches the goal in 4 of 6 runs, and in none without it. Simulation only."),
             ["Isaac Lab", "MuJoCo", "PPO", "ROS 2", "Unitree G1"], ("humanoid.gif", "humanoid_load.gif"), "humanoid-tote-carry-ros2", featured=True),
     project(("Flottenmanager für Lagerroboter (VDA 5050)", "Fleet manager for warehouse robots (VDA 5050)"),
-            ("Ein Leitsystem für simulierte Transportroboter: Aufträge, Routen, Knotenreservierung und Ausfälle, mit Nachrichten nach VDA 5050 über MQTT. In der Simulation fährt auch ein Unitree G1 mit, der mit NVIDIA SONIC geht. Eine SPS-Zelle fordert über OPC UA Transporte an (Video). In der Browser-Simulation lassen sich Sperrungen und Ausfälle auslösen.",
-             "A master control for simulated transport robots: orders, routes, node reservation and failures, with VDA 5050 messages over MQTT. In simulation a Unitree G1, walking with NVIDIA SONIC, joins the same fleet. A PLC cell requests transports over OPC UA (video). The browser simulation lets you trigger closures and failures."),
-            ["VDA 5050", "MQTT", "OPC UA", "Python", "MuJoCo"], ("fleet.gif",), "warehouse-fleet-manager", demo="fleet/", video="cell_and_fleet"),
+            ("Ein Leitsystem für simulierte Transportroboter: Aufträge, Routen, Knotenreservierung und Ausfälle, mit Nachrichten nach VDA 5050 über MQTT. In der Simulation fährt auch ein Unitree G1 mit, der mit NVIDIA SONIC geht. Eine SPS-Zelle fordert über OPC UA Transporte an. In der Browser-Simulation lassen sich Sperrungen und Ausfälle auslösen.",
+             "A master control for simulated transport robots: orders, routes, node reservation and failures, with VDA 5050 messages over MQTT. In simulation a Unitree G1, walking with NVIDIA SONIC, joins the same fleet. A PLC cell requests transports over OPC UA. The browser simulation lets you trigger closures and failures."),
+            ["VDA 5050", "MQTT", "OPC UA", "Python", "MuJoCo"], ("fleet.gif", "cell.gif"), "warehouse-fleet-manager", demo="fleet/"),
     project(("Masterarbeit: Reinforcement Learning für die Robotik", "Master's thesis: reinforcement learning for robotics"),
             ("Robotisches Greifen in der Simulation mit Isaac Lab. Details sind vertraulich.",
              "Robotic grasping in simulation with Isaac Lab. Details are confidential."),
@@ -90,7 +88,7 @@ h2{{margin-top:48px;border-bottom:1px solid var(--line);padding-bottom:6px;font-
 a{{color:var(--acc)}} .mut{{color:var(--mut)}}
 button{{float:right;background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:4px 12px;cursor:pointer}}
 article{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px 12px;margin:16px 0;overflow:hidden}}
-article img,article video{{display:block;width:calc(100% + 40px);height:auto;margin:-4px -20px 8px}}
+article img{{display:block;width:calc(100% + 40px);height:auto;margin:-4px -20px 8px}}
 article.featured{{border:2px solid var(--acc)}}
 .featured h3{{font-size:1.35rem;color:var(--acc)}}
 .tags,.time{{list-style:none;padding:0}}
