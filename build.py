@@ -5,13 +5,18 @@ def t(de, en, tag="span", cls=""):
     c = f' class="{cls}"' if cls else ""
     return f'<{tag}{c}><span lang="de">{de}</span><span lang="en">{en}</span></{tag}>'
 
-def project(title, body, tags, imgs=(), repo=None):
+def project(title, body, tags, imgs=(), repo=None, featured=False):
     pics = "".join(f'<img src="img/{i}" alt="{title[1]}" loading="lazy">' for i in imgs)
     li = "".join(f"<li>{x}</li>" for x in tags)
     link = f'<p><a href="https://github.com/FrancoReUc/{repo}">Code auf GitHub / on GitHub</a></p>' if repo else ""
-    return f'<article>{pics}{t(*title, tag="h3")}{t(*body, tag="p")}<ul class="tags">{li}</ul>{link}</article>'
+    cls = ' class="featured"' if featured else ""
+    return f'<article{cls}>{pics}{t(*title, tag="h3")}{t(*body, tag="p")}<ul class="tags">{li}</ul>{link}</article>'
 
 projects = "".join([
+    project(("Neuestes Projekt: Humanoider Roboter trägt eine Kiste", "Latest project: a humanoid robot carrying a tote"),
+            ("Unitree G1 im simulierten Lager: NVIDIA SONIC übernimmt das Gehen, LiDAR und Kamera die Navigation. Ein mit PPO trainiertes Korrekturnetz hilft beim Tragen: Mit 7 kg erreicht der Roboter in 4 von 6 Läufen das Ziel, ohne Korrektur in keinem. Nur in der Simulation.",
+             "Unitree G1 in a simulated warehouse: NVIDIA SONIC does the walking, LiDAR and camera the navigation. A correction network trained with PPO helps with the load: at 7 kg the robot reaches the goal in 4 of 6 runs, and in none without it. Simulation only."),
+            ["Isaac Lab", "MuJoCo", "PPO", "ROS 2", "Unitree G1"], ("humanoid.gif", "humanoid_load.gif"), "humanoid-tote-carry-ros2", featured=True),
     project(("Masterarbeit: Reinforcement Learning für die Robotik", "Master's thesis: reinforcement learning for robotics"),
             ("Robotisches Greifen in der Simulation mit Isaac Lab. Details sind vertraulich.",
              "Robotic grasping in simulation with Isaac Lab. Details are confidential."),
@@ -24,10 +29,6 @@ projects = "".join([
             ("Studienarbeit am IFW: regelbasierte Erkennung in Siemens NX (NX Open, C#) im Vergleich mit Entscheidungsbäumen in Python.",
              "Student research project at IFW: rule-based recognition in Siemens NX (NX Open, C#) compared with decision trees in Python."),
             ["Siemens NX", "C#", "scikit-learn"]),
-    project(("Humanoider Roboter trägt eine Kiste", "A humanoid robot carrying a tote"),
-            ("Unitree G1 im simulierten Lager: NVIDIA SONIC übernimmt das Gehen, LiDAR und Kamera die Navigation. Ein mit PPO trainiertes Korrekturnetz hilft beim Tragen: Mit 7 kg erreicht der Roboter in 4 von 6 Läufen das Ziel, ohne Korrektur in keinem. Nur in der Simulation.",
-             "Unitree G1 in a simulated warehouse: NVIDIA SONIC does the walking, LiDAR and camera the navigation. A correction network trained with PPO helps with the load: at 7 kg the robot reaches the goal in 4 of 6 runs, and in none without it. Simulation only."),
-            ["Isaac Lab", "MuJoCo", "PPO", "ROS 2", "Unitree G1"], ("humanoid.gif",), "humanoid-tote-carry-ros2"),
     project(("UR5e: Pick-and-Place mit Kamera", "UR5e: camera-based pick-and-place"),
             ("PPO-Policy mit Domain Randomization, die aus RGB-D-Bildern greift. Export nach ONNX und Ausführung als ROS-2-Knoten, in der Simulation.",
              "PPO policy with domain randomization that picks from RGB-D images. Exported to ONNX and run as a ROS 2 node, in simulation."),
@@ -82,6 +83,8 @@ a{{color:var(--acc)}} .mut{{color:var(--mut)}}
 button{{float:right;background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:4px 12px;cursor:pointer}}
 article{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px 12px;margin:16px 0;overflow:hidden}}
 article img{{display:block;width:calc(100% + 40px);height:auto;margin:-4px -20px 8px}}
+article.featured{{border:2px solid var(--acc)}}
+.featured h3{{font-size:1.35rem;color:var(--acc)}}
 .tags,.time{{list-style:none;padding:0}}
 .tags{{display:flex;flex-wrap:wrap;gap:6px}}
 .tags li{{border:1px solid var(--line);border-radius:20px;padding:0 10px;font-size:.85rem;color:var(--mut)}}
