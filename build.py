@@ -5,20 +5,24 @@ def t(de, en, tag="span", cls=""):
     c = f' class="{cls}"' if cls else ""
     return f'<{tag}{c}><span lang="de">{de}</span><span lang="en">{en}</span></{tag}>'
 
-def project(title, body, tags, imgs=(), repo=None, featured=False, demo=None):
+def project(title, body, tags, imgs=(), repo=None, featured=False, demo=None, path=""):
     pics = "".join(f'<img src="img/{i}" alt="{title[1]}" loading="lazy">' for i in imgs)
     li = "".join(f"<li>{x}</li>" for x in tags)
-    link = f'<p><a href="https://github.com/FrancoReUc/{repo}">Code auf GitHub / on GitHub</a></p>' if repo else ""
+    link = f'<p><a href="https://github.com/FrancoReUc/{repo}{path}">Code auf GitHub / on GitHub</a></p>' if repo else ""
     if demo:
         link = f'<p><a href="{demo}">{t("Interaktive Simulation im Browser", "Interactive simulation in the browser")}</a></p>' + link
     cls = ' class="featured"' if featured else ""
     return f'<article{cls}>{pics}{t(*title, tag="h3")}{t(*body, tag="p")}<ul class="tags">{li}</ul>{link}</article>'
 
 projects = "".join([
-    project(("Schwerpunkt: Humanoider Roboter trägt eine Kiste", "Featured project: a humanoid robot carrying a tote"),
+    project(("Schwerpunkt: Humanoider Roboter holt eine Kiste aus dem Regal", "Featured project: a humanoid robot takes a crate from a shelf"),
+            ("Ein Unitree G1 geht zum Regal, greift eine lose Kiste mit den Fingern, trägt sie rund 13 m im Zickzack zwischen Hindernissen und stellt sie auf einem Tisch ab. Eine Tiefenkamera im Kopf findet die Kiste, NVIDIA SONIC übernimmt das Gehen. In 85 von 96 zufälligen Situationen mit 1 bis 6 kg steht die Kiste am Ende auf dem Tisch. Nur in der Simulation; die Animation zeigt einen erfolgreichen Lauf mit 6 kg.",
+             "A Unitree G1 walks to a shelf, grasps a loose crate with its fingers, carries it about 13 m in a zigzag between obstacles and puts it down on a table. A depth camera in the head finds the crate, NVIDIA SONIC does the walking. In 85 of 96 random situations with 1 to 6 kg the crate ends up standing on the table. Simulation only; the clip shows one successful run with 6 kg."),
+            ["MuJoCo", "Isaac Lab", "PPO", "Inverse kinematics", "Depth camera", "Unitree G1"], ("shelf_chain.gif",), "humanoid-tote-carry-ros2", featured=True, path="/tree/main/shelf_chain"),
+    project(("Humanoider Roboter trägt eine Kiste durch das Lager", "A humanoid robot carrying a tote through a warehouse"),
             ("Unitree G1 im simulierten Lager: NVIDIA SONIC übernimmt das Gehen, LiDAR und Kamera die Navigation. Ein mit PPO trainiertes Korrekturnetz hilft beim Tragen: Mit 7 kg erreicht der Roboter in 4 von 6 Läufen das Ziel, ohne Korrektur in keinem. Nur in der Simulation.",
              "Unitree G1 in a simulated warehouse: NVIDIA SONIC does the walking, LiDAR and camera the navigation. A correction network trained with PPO helps with the load: at 7 kg the robot reaches the goal in 4 of 6 runs, and in none without it. Simulation only."),
-            ["Isaac Lab", "MuJoCo", "PPO", "ROS 2", "Unitree G1"], ("humanoid.gif", "humanoid_load.gif"), "humanoid-tote-carry-ros2", featured=True),
+            ["Isaac Lab", "MuJoCo", "PPO", "ROS 2", "Unitree G1"], ("humanoid.gif", "humanoid_load.gif"), "humanoid-tote-carry-ros2"),
     project(("Flottenmanager für Lagerroboter (VDA 5050)", "Fleet manager for warehouse robots (VDA 5050)"),
             ("Ein Leitsystem für simulierte Transportroboter: Aufträge, Routen, Knotenreservierung und Ausfälle, mit Nachrichten nach VDA 5050 über MQTT. In der Simulation fährt auch ein Unitree G1 mit, der mit NVIDIA SONIC geht. Eine SPS-Zelle fordert über OPC UA Transporte an. In der Browser-Simulation lassen sich Sperrungen und Ausfälle auslösen.",
              "A master control for simulated transport robots: orders, routes, node reservation and failures, with VDA 5050 messages over MQTT. In simulation a Unitree G1, walking with NVIDIA SONIC, joins the same fleet. A PLC cell requests transports over OPC UA. The browser simulation lets you trigger closures and failures."),
